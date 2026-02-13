@@ -41,7 +41,7 @@ namespace CapaAplicacion.Servicios
         /* Valida que el laboratorio no este siendo reservado ya en la franja horaria de la nueva reserva */
         private void ValidarLaboratorioNoOcupado(int idLaboratorio, DateOnly fechaReserva, TimeOnly horaInicio, TimeOnly horaFin, int? idReserva = null)
         {
-            var reservas = _reservaInterface.FiltrarPorParametros(idLaboratorio: idLaboratorio, fechaEspecifica: fechaReserva, estado_reserva: 1, idReservaExcluida: idReserva);
+            var reservas = _reservaInterface.FiltrarPorParametros(idLaboratorio: idLaboratorio, fechaMinima: fechaReserva, estado_reserva: 1, idReservaExcluida: idReserva);
             if (!ReservaEstaAntesODespues(horaInicio, horaFin, reservas))
                 throw new ApplicationException("El laboratorio se encuentra ocupado en esa franja horaria.");
         }
@@ -49,7 +49,7 @@ namespace CapaAplicacion.Servicios
         /* Valida que la nueva reserva no solape las reservas actuales del docente */
         private void ValidarDocenteNoOcupado(int idDocente, DateOnly fechaReserva, TimeOnly horaInicio, TimeOnly horaFin, int? idReserva = null)
         {
-            var reservas = _reservaInterface.FiltrarPorParametros(idDocente: idDocente, fechaEspecifica: fechaReserva, estado_reserva: 1, idReservaExcluida: idReserva);
+            var reservas = _reservaInterface.FiltrarPorParametros(idDocente: idDocente, fechaMinima: fechaReserva, estado_reserva: 1, idReservaExcluida: idReserva);
             if (!ReservaEstaAntesODespues(horaInicio, horaFin, reservas))
                 throw new ApplicationException("El docente tiene reservas en esa franja horaria.");
         }
@@ -57,7 +57,7 @@ namespace CapaAplicacion.Servicios
         /* Valida que el docente no reserve un mismo laboratorio en una misma fecha mas de una vez */
         private void ValidarDocenteNoReservaMismoLaboratorioMismaFecha(int idDocente, int idLaboratorio, DateOnly fechaReserva, int? idReserva = null)
         {
-            var reservas = _reservaInterface.FiltrarPorParametros(idDocente: idDocente, idLaboratorio: idLaboratorio, fechaEspecifica: fechaReserva, estado_reserva: 1, idReservaExcluida: idReserva); 
+            var reservas = _reservaInterface.FiltrarPorParametros(idDocente: idDocente, idLaboratorio: idLaboratorio, fechaMinima: fechaReserva, estado_reserva: 1, idReservaExcluida: idReserva); 
             if (reservas.Count > 0)
                 throw new ApplicationException("El docente no puede reservar un laboratorio mas de una vez el mismo dia.");
         }

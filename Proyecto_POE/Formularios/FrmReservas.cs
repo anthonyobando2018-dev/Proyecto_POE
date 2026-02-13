@@ -1,5 +1,6 @@
 ﻿using CapaAplicacion.Servicios;
 using CapaNegocio.Entidades;
+using System.Reflection.Metadata;
 
 
 namespace CapaPresentacion.Formularios
@@ -32,12 +33,14 @@ namespace CapaPresentacion.Formularios
 
         private void FrmReserva_Load(object sender, EventArgs e)
         {
-            LimpiarControles();
+            
             CargarReservasGrid();
             CargarLaboratoriosComboBox();
             CargarDocentesComboBox();
             CargarHorariosAlComboBox();
-            
+            CargarReservaEstadosComboBox();
+            dtpDiaReserva.Value = DateTime.Now;
+            LimpiarControles();
         }
 
         private void CargarReservasGrid()
@@ -71,6 +74,7 @@ namespace CapaPresentacion.Formularios
                 MessageBox.Show(ex.Message);
             }
         }
+
         private void CargarDocentesComboBox()
         {
             try
@@ -80,7 +84,7 @@ namespace CapaPresentacion.Formularios
                 cmbDocente.DataSource = docentes;
                 cmbDocente.DisplayMember = "nombreCompleto";
                 cmbDocente.ValueMember = "idDocente";
-                
+
             }
             catch (Exception ex)
             {
@@ -127,7 +131,6 @@ namespace CapaPresentacion.Formularios
             btnRegistrar.Enabled = false;
         }
 
-
         private void RegistrarNuevaReserva()
         {
             try
@@ -168,7 +171,7 @@ namespace CapaPresentacion.Formularios
                 DateOnly fecha_reserva = DateOnly.FromDateTime(dtpDiaReserva.Value);
                 TimeOnly horaInicio = TimeOnly.Parse(cmbHoraInicio.SelectedValue?.ToString() ?? string.Empty);
                 TimeOnly horaFin = TimeOnly.Parse(cmbHoraFin.SelectedValue?.ToString() ?? string.Empty);
-                int indiceComboEstado = cmbEstadoReserva.SelectedIndex;
+                int indiceComboEstado = CmbEstados.SelectedIndex;
                 int estado = indiceComboEstado == 0 ? 1 : (indiceComboEstado == 1 ? 2 : 3);
 
                 _reservaServicio.ActualizarDatos(idReserva, idDocente, idLaboratorio, asunto, cantidad_estudiantes, fecha_reserva, horaInicio, horaFin, estado);
@@ -186,6 +189,18 @@ namespace CapaPresentacion.Formularios
             }
         }
 
+        private void CargarReservaEstadosComboBox()
+        {
+            try
+            {
+                CmbEstados.DataSource = null;
+                CmbEstados.DataSource = new string[] { "Activo", "Cancelada", "Finalizada" };
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
         private void EliminarReserva()
         {
             try
@@ -218,27 +233,22 @@ namespace CapaPresentacion.Formularios
                     // txtCodigo.Text = ObtenerValorDeColumna(estudianteSeleccionado, "idReserva");
                     txtIdReserva.Text = ObtenerValorDeColumna(reservaSeleccionado, "idReserva");
 
-                    int docenteColumna = Convert.ToInt32(ObtenerValorDeColumna(reservaSeleccionado, "idDocente"));
+                    int idDocente = Convert.ToInt32(ObtenerValorDeColumna(reservaSeleccionado, "idDocente"));
+                    int indiceDocenteEnComboBox = BuscarDocenteEnComboBox(idDocente);
+                    cmbDocente.SelectedIndex = indiceDocenteEnComboBox;
 
-                    Docente docente = _docenteServicio.BuscarPorId(docenteColumna);
-                    int docenteIdCombo = cmbDocente.Items.Cast<Docente>().ToList().IndexOf(docente);
+                    int idLaboratorio = Convert.ToInt32(ObtenerValorDeColumna(reservaSeleccionado, "idLaboratorio"));
+                    int indiceLaboratorioEnComboBox = BuscarLaboratorioEnComboBox(idLaboratorio);
+                    cmbLab.SelectedIndex = indiceLaboratorioEnComboBox;
 
-                    cmbDocente.SelectedIndex = docenteIdCombo;
-
-                    int laboratorioColumna = Convert.ToInt32(ObtenerValorDeColumna(reservaSeleccionado, "idLaboratorio"));
-
-                    Laboratorio laboratorio = _laboratorioServicio.BuscarPorId(laboratorioColumna);
-                    int laboratorioIdCombo = cmbLab.Items.Cast<Laboratorio>().ToList().IndexOf(laboratorio);
-
-                    cmbLab.SelectedIndex = laboratorioIdCombo;
                     nruCantidadEstudiantes.Value = Convert.ToDecimal(ObtenerValorDeColumna(reservaSeleccionado, "cantidadEstudiantes"));
                     rtbMotivoReserva.Text = ObtenerValorDeColumna(reservaSeleccionado, "asunto");
                     dtpDiaReserva.Value = DateTime.Parse(ObtenerValorDeColumna(reservaSeleccionado, "fechaReserva"));
-                    var horario = ObtenerValorDeColumna(reservaSeleccionado, "horario").ToString().Split('-'); 
+                    var horario = ObtenerValorDeColumna(reservaSeleccionado, "horario").ToString().Split('-');
                     cmbHoraInicio.SelectedIndex = ObtenerIndiceDeHorario(cmbHoraInicio, horario.ElementAt(0));
                     cmbHoraFin.SelectedIndex = ObtenerIndiceDeHorario(cmbHoraFin, horario.ElementAt(1));
                     int estadoReserva = Convert.ToInt32(ObtenerValorDeColumna(reservaSeleccionado, "estado"));
-                    cmbEstadoReserva.SelectedIndex = estadoReserva == 1 ? 0 : (estadoReserva == 2 ? 1 : 2);
+                    CmbEstados.SelectedIndex = estadoReserva == 1 ? 0 : (estadoReserva == 2 ? 1 : 2);
                 }
             }
             catch (Exception ex)
@@ -247,25 +257,22 @@ namespace CapaPresentacion.Formularios
             }
 
         }
-        /*
-        private int ObtenerIndiceDeDocenteEnComboBox(int idDocente)
+
+        private int BuscarDocenteEnComboBox(int idDocente)
         {
-            int laboratorioComboBoxId = cmbDocentes.Items.Cast<Laboratorio>().ToList().IndexOf(Convert.ToInt32(ObtenerValorDeColumna(reservaSeleccionado, "idLaboratorio")));
-            for (int i = 0; cmbDocente.Items.Count > 0; i++)
-            {
-                var item = Convert.ToInt32(cmbDocente.Items[i]);
-                if (item == idDocente) return i;
-            }
+            var docentesEnCB = cmbDocente.Items.Cast<Docente>().ToList();
+            for (int i = 0; i < docentesEnCB.Count; i++)
+                if (docentesEnCB.ElementAt(i).IdDocente == idDocente)
+                    return i;
             return -1;
         }
-        */
-        private int ObtenerIndiceDeLaboratorioEnComboBox(int idLaboratorio)
+
+        private int BuscarLaboratorioEnComboBox(int idLaboratorio)
         {
-            for (int i = 0; cmbDocente.Items.Count > 0; i++)
-            {
-                var item = Convert.ToInt32(cmbLab.Items[i]);
-                if (item == idLaboratorio) return i;
-            }
+            var laboratoriosEnCB = cmbLab.Items.Cast<Laboratorio>().ToList();
+            for (int i = 0; i < laboratoriosEnCB.Count; i++)
+                if (laboratoriosEnCB.ElementAt(i).IdLaboratorio == idLaboratorio)
+                    return i;
             return -1;
         }
 
@@ -305,7 +312,12 @@ namespace CapaPresentacion.Formularios
             rtbMotivoReserva.Text = string.Empty;
             cmbHoraFin.SelectedIndex = 0;
             cmbHoraFin.SelectedIndex = 0;
-            cmbEstadoReserva.SelectedIndex = 0;
+            CmbEstados.SelectedIndex = 0;
+        }
+
+        private void dtpDiaReserva_ValueChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

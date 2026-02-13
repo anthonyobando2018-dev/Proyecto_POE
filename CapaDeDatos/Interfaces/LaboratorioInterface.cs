@@ -56,7 +56,7 @@ namespace CapaDeDatos.Interfaces
             var parametros = new List<Parametro>();
             if (estado_laboratorio != null) parametros.Add(new Parametro("@p_estado", SqlDbType.Int, estado_laboratorio));
            
-            var resultado = _dbQueryManager.EjecutaSP_Query("sp_listar_laboratorios_activos", parametros);
+            var resultado = _dbQueryManager.EjecutaSP_Query("sp_listar_laboratorios", parametros);
 
 
 

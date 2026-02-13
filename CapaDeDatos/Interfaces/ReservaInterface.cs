@@ -74,7 +74,7 @@ namespace CapaDeDatos.Interfaces
             var parametros = new List<Parametro>();
             if (estado_reserva != null) parametros.Add(new Parametro("@p_estado", SqlDbType.Int, estado_reserva));
 
-            var resultado = _dbQueryManager.EjecutaSP_Query("sp_listar_reservas_activas", parametros);
+            var resultado = _dbQueryManager.EjecutaSP_Query("sp_listar_reservas", parametros);
 
             List<Reserva> reservas = new List<Reserva>();
 
@@ -176,7 +176,8 @@ namespace CapaDeDatos.Interfaces
         public List<Reserva> FiltrarPorParametros(
             int? idDocente = null, 
             int? idLaboratorio = null, 
-            DateOnly? fechaEspecifica = null, 
+            DateOnly? fechaMinima = null, 
+            DateOnly? fechaMaxima = null,
             int? estado_reserva = null, 
             int? idReservaExcluida = null)
         {
@@ -184,7 +185,8 @@ namespace CapaDeDatos.Interfaces
 
             if (idDocente != null) parametros.Add(new Parametro("@p_id_docente", SqlDbType.Int, idDocente));
             if (idLaboratorio != null) parametros.Add(new Parametro("@p_id_laboratorio", SqlDbType.Int, idLaboratorio));
-            if (fechaEspecifica != null) parametros.Add(new Parametro("@p_fecha_reserva", SqlDbType.Date, fechaEspecifica));
+            if (fechaMinima != null) parametros.Add(new Parametro("@p_fecha_reserva_minima", SqlDbType.Date, fechaMinima));
+            if (fechaMaxima != null) parametros.Add(new Parametro("@p_fecha_reserva_maxima", SqlDbType.Date, fechaMaxima));
             if (estado_reserva != null) parametros.Add(new Parametro("@p_estado", SqlDbType.Int, estado_reserva));
             if (idReservaExcluida != null) parametros.Add(new Parametro("@p_id_reserva_excluida", SqlDbType.Int, idReservaExcluida));
             

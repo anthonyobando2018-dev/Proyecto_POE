@@ -86,7 +86,7 @@ namespace CapaDeDatos.Interfaces
             var parametros = new List<Parametro>();
             if (estado_docente != null) parametros.Add(new Parametro("@p_estado", SqlDbType.Int, estado_docente));
 
-            var resultado = _dbQueryManager.EjecutaSP_Query("sp_listar_docentes_activos", parametros);
+            var resultado = _dbQueryManager.EjecutaSP_Query("sp_listar_docentes", parametros);
 
             List<Docente> docentes = new List<Docente>();
 

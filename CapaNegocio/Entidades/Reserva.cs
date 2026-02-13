@@ -6,14 +6,14 @@ namespace CapaNegocio.Entidades
     public class Reserva
     {
         // Propiedades de la clase Reserva
-        public int IdReserva { get; set; }
-        public int IdDocente { get; set; }
-        public int IdLaboratorio { get; set; }
+        public int IdReserva { get; private set; }
+        public int IdDocente { get; private set; }
+        public int IdLaboratorio { get; private set; }
         public string Asunto { get; set; }
-        public int CantidadEstudiantes { get; set; }
-        public DateOnly FechaReserva { get; set; } // DateOnly para guardar fecha formato yyyy-mm-dd
-        public BloqueHorario Horario { get; set; } // Guardar hora de inicio y hora de fin
-        public int Estado { get; set; }
+        public int CantidadEstudiantes { get; private set; }
+        public DateOnly FechaReserva { get; private set; } // DateOnly para guardar fecha formato yyyy-mm-dd
+        public BloqueHorario Horario { get; private set; } // Guardar hora de inicio y hora de fin
+        public int Estado { get; private set; }
 
         // constructor parametrizado
         public Reserva(
@@ -46,6 +46,9 @@ namespace CapaNegocio.Entidades
             BloqueHorario bloqueHorario,
             int estado)
         {
+            // ValidarDatosDeReserva(asunto, cantidadEstudiantes, fechaReserva, bloqueHorario);
+            ValidarBloqueHorario(bloqueHorario);
+
             IdReserva = idReserva;
             IdDocente = idDocente;
             IdLaboratorio = idLaboratorio;

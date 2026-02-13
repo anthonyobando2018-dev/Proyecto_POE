@@ -25,8 +25,8 @@ namespace CapaPresentacion.Formularios
         {
             try
             {
-                var fechaInicioI = DateOnly.FromDateTime(fechaInicio.Value);
-                var fechaFinI = DateOnly.FromDateTime(fechaFin.Value);
+                var fechaInicioI = DateOnly.FromDateTime(DtpFechaInicio.Value);
+                var fechaFinI = DateOnly.FromDateTime(DtpFechaFin.Value);
                 rtbReserva.Text = _reporteServicio.GenerarReporte(fechaInicioI, fechaFinI);
             }
             catch (Exception ex)
@@ -34,6 +34,12 @@ namespace CapaPresentacion.Formularios
                 Console.WriteLine(ex.Message);
             }
 
+        }
+
+        private void FrmReportes_Load(object sender, EventArgs e)
+        {
+            DtpFechaInicio.Value = DateTime.Now;
+            DtpFechaFin.Value = DateTime.Now;
         }
     }
 }

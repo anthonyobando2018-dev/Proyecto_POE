@@ -77,7 +77,7 @@ namespace Proyecto_POE
         {
             ResetearBotones();
             ActivarBoton(btnConsultas);
-            FrmConsultas frm = new FrmConsultas();
+            FrmConsultas frm = new FrmConsultas(_reservaFiltroServicio, _laboratorioServicio);
             AbrirFormEnPanel(frm);
         }
 

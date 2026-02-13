@@ -44,33 +44,36 @@
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges12 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges15 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges16 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
-            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges17 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             Guna.UI2.WinForms.Suite.CustomizableEdges customizableEdges18 = new Guna.UI2.WinForms.Suite.CustomizableEdges();
             guna2Panel1 = new Guna.UI2.WinForms.Guna2Panel();
-            guna2HtmlLabel11 = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            guna2HtmlLabel2 = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            ChkFiltroRangoFecha = new Guna.UI2.WinForms.Guna2CheckBox();
+            ChkFiltroFecha = new Guna.UI2.WinForms.Guna2CheckBox();
+            ChkFiltroEstado = new Guna.UI2.WinForms.Guna2CheckBox();
+            ChkFiltroLaboratorio = new Guna.UI2.WinForms.Guna2CheckBox();
+            guna2HtmlLabel4 = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            LbFechaInicial = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            LbFechaFin = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2HtmlLabel1 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2HtmlLabel12 = new Guna.UI2.WinForms.Guna2HtmlLabel();
-            btnLimpiar = new Guna.UI2.WinForms.Guna2Button();
-            btnBuscar = new Guna.UI2.WinForms.Guna2Button();
-            guna2DateTimePicker2 = new Guna.UI2.WinForms.Guna2DateTimePicker();
-            guna2DateTimePicker1 = new Guna.UI2.WinForms.Guna2DateTimePicker();
-            cmbEstado = new Guna.UI2.WinForms.Guna2ComboBox();
-            guna2ComboBox1 = new Guna.UI2.WinForms.Guna2ComboBox();
+            BtnLimpiar = new Guna.UI2.WinForms.Guna2Button();
+            BtnBuscar = new Guna.UI2.WinForms.Guna2Button();
+            DtpFechaMax = new Guna.UI2.WinForms.Guna2DateTimePicker();
+            DtpFechaMin = new Guna.UI2.WinForms.Guna2DateTimePicker();
+            CmbEstados = new Guna.UI2.WinForms.Guna2ComboBox();
+            CmbLaboratorios = new Guna.UI2.WinForms.Guna2ComboBox();
             guna2HtmlLabel3 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2Panel2 = new Guna.UI2.WinForms.Guna2Panel();
-            dgvConsultas = new Guna.UI2.WinForms.Guna2DataGridView();
+            DgvReservas = new DataGridView();
             guna2HtmlLabel8 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2HtmlLabel9 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2HtmlLabel10 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2Panel3 = new Guna.UI2.WinForms.Guna2Panel();
             guna2HtmlLabel5 = new Guna.UI2.WinForms.Guna2HtmlLabel();
+            guna2HtmlLabel2 = new Guna.UI2.WinForms.Guna2HtmlLabel();
             guna2Panel1.SuspendLayout();
             guna2Panel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvConsultas).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)DgvReservas).BeginInit();
             guna2Panel3.SuspendLayout();
             SuspendLayout();
             // 
@@ -78,51 +81,144 @@
             // 
             guna2Panel1.BackColor = Color.White;
             guna2Panel1.BorderRadius = 10;
-            guna2Panel1.Controls.Add(guna2HtmlLabel11);
             guna2Panel1.Controls.Add(guna2HtmlLabel2);
+            guna2Panel1.Controls.Add(ChkFiltroRangoFecha);
+            guna2Panel1.Controls.Add(ChkFiltroFecha);
+            guna2Panel1.Controls.Add(ChkFiltroEstado);
+            guna2Panel1.Controls.Add(ChkFiltroLaboratorio);
+            guna2Panel1.Controls.Add(guna2HtmlLabel4);
+            guna2Panel1.Controls.Add(LbFechaInicial);
+            guna2Panel1.Controls.Add(LbFechaFin);
             guna2Panel1.Controls.Add(guna2HtmlLabel1);
             guna2Panel1.Controls.Add(guna2HtmlLabel12);
-            guna2Panel1.Controls.Add(btnLimpiar);
-            guna2Panel1.Controls.Add(btnBuscar);
-            guna2Panel1.Controls.Add(guna2DateTimePicker2);
-            guna2Panel1.Controls.Add(guna2DateTimePicker1);
-            guna2Panel1.Controls.Add(cmbEstado);
-            guna2Panel1.Controls.Add(guna2ComboBox1);
+            guna2Panel1.Controls.Add(BtnLimpiar);
+            guna2Panel1.Controls.Add(BtnBuscar);
+            guna2Panel1.Controls.Add(DtpFechaMax);
+            guna2Panel1.Controls.Add(DtpFechaMin);
+            guna2Panel1.Controls.Add(CmbEstados);
+            guna2Panel1.Controls.Add(CmbLaboratorios);
             guna2Panel1.Controls.Add(guna2HtmlLabel3);
             guna2Panel1.CustomizableEdges = customizableEdges13;
-            guna2Panel1.Location = new Point(25, 82);
+            guna2Panel1.Location = new Point(29, 109);
+            guna2Panel1.Margin = new Padding(3, 4, 3, 4);
             guna2Panel1.Name = "guna2Panel1";
             guna2Panel1.ShadowDecoration.CustomizableEdges = customizableEdges14;
-            guna2Panel1.Size = new Size(949, 205);
+            guna2Panel1.Size = new Size(1085, 369);
             guna2Panel1.TabIndex = 3;
             // 
-            // guna2HtmlLabel11
+            // ChkFiltroRangoFecha
             // 
-            guna2HtmlLabel11.BackColor = Color.Transparent;
-            guna2HtmlLabel11.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel11.Location = new Point(250, 59);
-            guna2HtmlLabel11.Name = "guna2HtmlLabel11";
-            guna2HtmlLabel11.Size = new Size(79, 19);
-            guna2HtmlLabel11.TabIndex = 21;
-            guna2HtmlLabel11.Text = "Fecha Desde";
+            ChkFiltroRangoFecha.AutoSize = true;
+            ChkFiltroRangoFecha.CheckedState.BorderColor = Color.FromArgb(94, 148, 255);
+            ChkFiltroRangoFecha.CheckedState.BorderRadius = 0;
+            ChkFiltroRangoFecha.CheckedState.BorderThickness = 0;
+            ChkFiltroRangoFecha.CheckedState.FillColor = Color.FromArgb(94, 148, 255);
+            ChkFiltroRangoFecha.Location = new Point(641, 213);
+            ChkFiltroRangoFecha.Name = "ChkFiltroRangoFecha";
+            ChkFiltroRangoFecha.Size = new Size(156, 24);
+            ChkFiltroRangoFecha.TabIndex = 26;
+            ChkFiltroRangoFecha.Text = "Por rango de fecha";
+            ChkFiltroRangoFecha.UncheckedState.BorderColor = Color.FromArgb(125, 137, 149);
+            ChkFiltroRangoFecha.UncheckedState.BorderRadius = 0;
+            ChkFiltroRangoFecha.UncheckedState.BorderThickness = 0;
+            ChkFiltroRangoFecha.UncheckedState.FillColor = Color.FromArgb(125, 137, 149);
+            ChkFiltroRangoFecha.CheckedChanged += ChkFiltroRangoFecha_CheckedChanged;
             // 
-            // guna2HtmlLabel2
+            // ChkFiltroFecha
             // 
-            guna2HtmlLabel2.BackColor = Color.Transparent;
-            guna2HtmlLabel2.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel2.Location = new Point(480, 58);
-            guna2HtmlLabel2.Name = "guna2HtmlLabel2";
-            guna2HtmlLabel2.Size = new Size(77, 19);
-            guna2HtmlLabel2.TabIndex = 20;
-            guna2HtmlLabel2.Text = "Fecha Hasta";
+            ChkFiltroFecha.AutoSize = true;
+            ChkFiltroFecha.CheckedState.BorderColor = Color.FromArgb(94, 148, 255);
+            ChkFiltroFecha.CheckedState.BorderRadius = 0;
+            ChkFiltroFecha.CheckedState.BorderThickness = 0;
+            ChkFiltroFecha.CheckedState.FillColor = Color.FromArgb(94, 148, 255);
+            ChkFiltroFecha.Location = new Point(641, 169);
+            ChkFiltroFecha.Name = "ChkFiltroFecha";
+            ChkFiltroFecha.Size = new Size(160, 24);
+            ChkFiltroFecha.TabIndex = 25;
+            ChkFiltroFecha.Text = "Por fecha reservada";
+            ChkFiltroFecha.UncheckedState.BorderColor = Color.FromArgb(125, 137, 149);
+            ChkFiltroFecha.UncheckedState.BorderRadius = 0;
+            ChkFiltroFecha.UncheckedState.BorderThickness = 0;
+            ChkFiltroFecha.UncheckedState.FillColor = Color.FromArgb(125, 137, 149);
+            ChkFiltroFecha.CheckedChanged += ChkFiltroFecha_CheckedChanged;
+            // 
+            // ChkFiltroEstado
+            // 
+            ChkFiltroEstado.AutoSize = true;
+            ChkFiltroEstado.CheckedState.BorderColor = Color.FromArgb(94, 148, 255);
+            ChkFiltroEstado.CheckedState.BorderRadius = 0;
+            ChkFiltroEstado.CheckedState.BorderThickness = 0;
+            ChkFiltroEstado.CheckedState.FillColor = Color.FromArgb(94, 148, 255);
+            ChkFiltroEstado.Location = new Point(641, 124);
+            ChkFiltroEstado.Name = "ChkFiltroEstado";
+            ChkFiltroEstado.Size = new Size(177, 24);
+            ChkFiltroEstado.TabIndex = 24;
+            ChkFiltroEstado.Text = "Por estado de Reserva";
+            ChkFiltroEstado.UncheckedState.BorderColor = Color.FromArgb(125, 137, 149);
+            ChkFiltroEstado.UncheckedState.BorderRadius = 0;
+            ChkFiltroEstado.UncheckedState.BorderThickness = 0;
+            ChkFiltroEstado.UncheckedState.FillColor = Color.FromArgb(125, 137, 149);
+            ChkFiltroEstado.CheckedChanged += ChkFiltroEstado_CheckedChanged;
+            // 
+            // ChkFiltroLaboratorio
+            // 
+            ChkFiltroLaboratorio.AutoSize = true;
+            ChkFiltroLaboratorio.CheckedState.BorderColor = Color.FromArgb(94, 148, 255);
+            ChkFiltroLaboratorio.CheckedState.BorderRadius = 0;
+            ChkFiltroLaboratorio.CheckedState.BorderThickness = 0;
+            ChkFiltroLaboratorio.CheckedState.FillColor = Color.FromArgb(94, 148, 255);
+            ChkFiltroLaboratorio.Location = new Point(641, 79);
+            ChkFiltroLaboratorio.Name = "ChkFiltroLaboratorio";
+            ChkFiltroLaboratorio.Size = new Size(131, 24);
+            ChkFiltroLaboratorio.TabIndex = 23;
+            ChkFiltroLaboratorio.Text = "Por laboratorio";
+            ChkFiltroLaboratorio.UncheckedState.BorderColor = Color.FromArgb(125, 137, 149);
+            ChkFiltroLaboratorio.UncheckedState.BorderRadius = 0;
+            ChkFiltroLaboratorio.UncheckedState.BorderThickness = 0;
+            ChkFiltroLaboratorio.UncheckedState.FillColor = Color.FromArgb(125, 137, 149);
+            ChkFiltroLaboratorio.CheckedChanged += ChkFiltroLaboratorio_CheckedChanged;
+            // 
+            // guna2HtmlLabel4
+            // 
+            guna2HtmlLabel4.BackColor = Color.Transparent;
+            guna2HtmlLabel4.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            guna2HtmlLabel4.Location = new Point(625, 17);
+            guna2HtmlLabel4.Margin = new Padding(3, 4, 3, 4);
+            guna2HtmlLabel4.Name = "guna2HtmlLabel4";
+            guna2HtmlLabel4.Size = new Size(238, 30);
+            guna2HtmlLabel4.TabIndex = 22;
+            guna2HtmlLabel4.Text = "Parametros de Búsqueda";
+            // 
+            // LbFechaInicial
+            // 
+            LbFechaInicial.BackColor = Color.Transparent;
+            LbFechaInicial.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            LbFechaInicial.Location = new Point(27, 172);
+            LbFechaInicial.Margin = new Padding(3, 4, 3, 4);
+            LbFechaInicial.Name = "LbFechaInicial";
+            LbFechaInicial.Size = new Size(95, 23);
+            LbFechaInicial.TabIndex = 21;
+            LbFechaInicial.Text = "Fecha Desde";
+            // 
+            // LbFechaFin
+            // 
+            LbFechaFin.BackColor = Color.Transparent;
+            LbFechaFin.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            LbFechaFin.Location = new Point(290, 170);
+            LbFechaFin.Margin = new Padding(3, 4, 3, 4);
+            LbFechaFin.Name = "LbFechaFin";
+            LbFechaFin.Size = new Size(90, 23);
+            LbFechaFin.TabIndex = 20;
+            LbFechaFin.Text = "Fecha Hasta";
             // 
             // guna2HtmlLabel1
             // 
             guna2HtmlLabel1.BackColor = Color.Transparent;
             guna2HtmlLabel1.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel1.Location = new Point(713, 58);
+            guna2HtmlLabel1.Location = new Point(291, 77);
+            guna2HtmlLabel1.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel1.Name = "guna2HtmlLabel1";
-            guna2HtmlLabel1.Size = new Size(44, 19);
+            guna2HtmlLabel1.Size = new Size(52, 23);
             guna2HtmlLabel1.TabIndex = 19;
             guna2HtmlLabel1.Text = "Estado ";
             // 
@@ -130,209 +226,178 @@
             // 
             guna2HtmlLabel12.BackColor = Color.Transparent;
             guna2HtmlLabel12.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel12.Location = new Point(18, 59);
+            guna2HtmlLabel12.Location = new Point(21, 79);
+            guna2HtmlLabel12.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel12.Name = "guna2HtmlLabel12";
-            guna2HtmlLabel12.Size = new Size(73, 19);
+            guna2HtmlLabel12.Size = new Size(89, 23);
             guna2HtmlLabel12.TabIndex = 18;
             guna2HtmlLabel12.Text = "Laboratorio";
             // 
-            // btnLimpiar
+            // BtnLimpiar
             // 
-            btnLimpiar.BorderRadius = 10;
-            btnLimpiar.CustomizableEdges = customizableEdges1;
-            btnLimpiar.DisabledState.BorderColor = Color.DarkGray;
-            btnLimpiar.DisabledState.CustomBorderColor = Color.DarkGray;
-            btnLimpiar.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
-            btnLimpiar.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
-            btnLimpiar.FillColor = Color.FromArgb(21, 93, 252);
-            btnLimpiar.FocusedColor = SystemColors.Control;
-            btnLimpiar.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
-            btnLimpiar.ForeColor = Color.White;
-            btnLimpiar.Image = Properties.Resources.limpiar;
-            btnLimpiar.ImageAlign = HorizontalAlignment.Left;
-            btnLimpiar.ImageSize = new Size(16, 16);
-            btnLimpiar.Location = new Point(132, 145);
-            btnLimpiar.Name = "btnLimpiar";
-            btnLimpiar.ShadowDecoration.CustomizableEdges = customizableEdges2;
-            btnLimpiar.Size = new Size(134, 37);
-            btnLimpiar.TabIndex = 10;
-            btnLimpiar.Text = "Limpiar Filtros ";
-            btnLimpiar.TextAlign = HorizontalAlignment.Left;
-            btnLimpiar.Click += btnLimpiar_Click;
+            BtnLimpiar.BorderRadius = 10;
+            BtnLimpiar.CustomizableEdges = customizableEdges1;
+            BtnLimpiar.DisabledState.BorderColor = Color.DarkGray;
+            BtnLimpiar.DisabledState.CustomBorderColor = Color.DarkGray;
+            BtnLimpiar.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            BtnLimpiar.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            BtnLimpiar.FillColor = Color.FromArgb(21, 93, 252);
+            BtnLimpiar.FocusedColor = SystemColors.Control;
+            BtnLimpiar.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
+            BtnLimpiar.ForeColor = Color.White;
+            BtnLimpiar.Image = Properties.Resources.limpiar;
+            BtnLimpiar.ImageAlign = HorizontalAlignment.Left;
+            BtnLimpiar.ImageSize = new Size(16, 16);
+            BtnLimpiar.Location = new Point(151, 284);
+            BtnLimpiar.Margin = new Padding(3, 4, 3, 4);
+            BtnLimpiar.Name = "BtnLimpiar";
+            BtnLimpiar.ShadowDecoration.CustomizableEdges = customizableEdges2;
+            BtnLimpiar.Size = new Size(153, 49);
+            BtnLimpiar.TabIndex = 10;
+            BtnLimpiar.Text = "Limpiar Filtros ";
+            BtnLimpiar.TextAlign = HorizontalAlignment.Left;
+            BtnLimpiar.Click += btnLimpiar_Click;
             // 
-            // btnBuscar
+            // BtnBuscar
             // 
-            btnBuscar.BorderRadius = 10;
-            btnBuscar.CustomizableEdges = customizableEdges3;
-            btnBuscar.DisabledState.BorderColor = Color.DarkGray;
-            btnBuscar.DisabledState.CustomBorderColor = Color.DarkGray;
-            btnBuscar.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
-            btnBuscar.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
-            btnBuscar.FillColor = Color.FromArgb(21, 93, 252);
-            btnBuscar.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
-            btnBuscar.ForeColor = Color.White;
-            btnBuscar.Image = Properties.Resources.buscar;
-            btnBuscar.ImageAlign = HorizontalAlignment.Left;
-            btnBuscar.ImageSize = new Size(16, 16);
-            btnBuscar.Location = new Point(18, 145);
-            btnBuscar.Name = "btnBuscar";
-            btnBuscar.ShadowDecoration.CustomizableEdges = customizableEdges4;
-            btnBuscar.Size = new Size(90, 37);
-            btnBuscar.TabIndex = 9;
-            btnBuscar.Text = "Buscar";
-            btnBuscar.TextAlign = HorizontalAlignment.Right;
-            btnBuscar.Click += btnBuscar_Click;
+            BtnBuscar.BorderRadius = 10;
+            BtnBuscar.CustomizableEdges = customizableEdges3;
+            BtnBuscar.DisabledState.BorderColor = Color.DarkGray;
+            BtnBuscar.DisabledState.CustomBorderColor = Color.DarkGray;
+            BtnBuscar.DisabledState.FillColor = Color.FromArgb(169, 169, 169);
+            BtnBuscar.DisabledState.ForeColor = Color.FromArgb(141, 141, 141);
+            BtnBuscar.FillColor = Color.FromArgb(21, 93, 252);
+            BtnBuscar.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
+            BtnBuscar.ForeColor = Color.White;
+            BtnBuscar.Image = Properties.Resources.buscar;
+            BtnBuscar.ImageAlign = HorizontalAlignment.Left;
+            BtnBuscar.ImageSize = new Size(16, 16);
+            BtnBuscar.Location = new Point(21, 284);
+            BtnBuscar.Margin = new Padding(3, 4, 3, 4);
+            BtnBuscar.Name = "BtnBuscar";
+            BtnBuscar.ShadowDecoration.CustomizableEdges = customizableEdges4;
+            BtnBuscar.Size = new Size(103, 49);
+            BtnBuscar.TabIndex = 9;
+            BtnBuscar.Text = "Buscar";
+            BtnBuscar.TextAlign = HorizontalAlignment.Right;
+            BtnBuscar.Click += btnBuscar_Click;
             // 
-            // guna2DateTimePicker2
+            // DtpFechaMax
             // 
-            guna2DateTimePicker2.BorderRadius = 10;
-            guna2DateTimePicker2.Checked = true;
-            guna2DateTimePicker2.CustomizableEdges = customizableEdges5;
-            guna2DateTimePicker2.FillColor = Color.White;
-            guna2DateTimePicker2.Font = new Font("Segoe UI", 9F);
-            guna2DateTimePicker2.Format = DateTimePickerFormat.Long;
-            guna2DateTimePicker2.Location = new Point(480, 83);
-            guna2DateTimePicker2.MaxDate = new DateTime(9998, 12, 31, 0, 0, 0, 0);
-            guna2DateTimePicker2.MinDate = new DateTime(1753, 1, 1, 0, 0, 0, 0);
-            guna2DateTimePicker2.Name = "guna2DateTimePicker2";
-            guna2DateTimePicker2.ShadowDecoration.CustomizableEdges = customizableEdges6;
-            guna2DateTimePicker2.Size = new Size(214, 37);
-            guna2DateTimePicker2.TabIndex = 8;
-            guna2DateTimePicker2.Value = new DateTime(2026, 2, 6, 1, 21, 14, 946);
+            DtpFechaMax.BorderRadius = 10;
+            DtpFechaMax.Checked = true;
+            DtpFechaMax.CustomizableEdges = customizableEdges5;
+            DtpFechaMax.FillColor = Color.White;
+            DtpFechaMax.Font = new Font("Segoe UI", 9F);
+            DtpFechaMax.Format = DateTimePickerFormat.Long;
+            DtpFechaMax.Location = new Point(290, 204);
+            DtpFechaMax.Margin = new Padding(3, 4, 3, 4);
+            DtpFechaMax.MaxDate = new DateTime(9998, 12, 31, 0, 0, 0, 0);
+            DtpFechaMax.MinDate = new DateTime(1753, 1, 1, 0, 0, 0, 0);
+            DtpFechaMax.Name = "DtpFechaMax";
+            DtpFechaMax.ShadowDecoration.CustomizableEdges = customizableEdges6;
+            DtpFechaMax.Size = new Size(245, 49);
+            DtpFechaMax.TabIndex = 8;
+            DtpFechaMax.Value = new DateTime(2026, 2, 6, 1, 21, 14, 946);
             // 
-            // guna2DateTimePicker1
+            // DtpFechaMin
             // 
-            guna2DateTimePicker1.BorderRadius = 10;
-            guna2DateTimePicker1.Checked = true;
-            guna2DateTimePicker1.CustomizableEdges = customizableEdges7;
-            guna2DateTimePicker1.FillColor = Color.White;
-            guna2DateTimePicker1.Font = new Font("Segoe UI", 9F);
-            guna2DateTimePicker1.Format = DateTimePickerFormat.Long;
-            guna2DateTimePicker1.Location = new Point(250, 83);
-            guna2DateTimePicker1.MaxDate = new DateTime(9998, 12, 31, 0, 0, 0, 0);
-            guna2DateTimePicker1.MinDate = new DateTime(1753, 1, 1, 0, 0, 0, 0);
-            guna2DateTimePicker1.Name = "guna2DateTimePicker1";
-            guna2DateTimePicker1.ShadowDecoration.CustomizableEdges = customizableEdges8;
-            guna2DateTimePicker1.Size = new Size(214, 37);
-            guna2DateTimePicker1.TabIndex = 7;
-            guna2DateTimePicker1.Value = new DateTime(2026, 2, 6, 1, 21, 14, 946);
+            DtpFechaMin.BorderRadius = 10;
+            DtpFechaMin.Checked = true;
+            DtpFechaMin.CustomizableEdges = customizableEdges7;
+            DtpFechaMin.FillColor = Color.White;
+            DtpFechaMin.Font = new Font("Segoe UI", 9F);
+            DtpFechaMin.Format = DateTimePickerFormat.Long;
+            DtpFechaMin.Location = new Point(27, 204);
+            DtpFechaMin.Margin = new Padding(3, 4, 3, 4);
+            DtpFechaMin.MaxDate = new DateTime(9998, 12, 31, 0, 0, 0, 0);
+            DtpFechaMin.MinDate = new DateTime(1753, 1, 1, 0, 0, 0, 0);
+            DtpFechaMin.Name = "DtpFechaMin";
+            DtpFechaMin.ShadowDecoration.CustomizableEdges = customizableEdges8;
+            DtpFechaMin.Size = new Size(245, 49);
+            DtpFechaMin.TabIndex = 7;
+            DtpFechaMin.Value = new DateTime(2026, 2, 6, 1, 21, 14, 946);
             // 
-            // cmbEstado
+            // CmbEstados
             // 
-            cmbEstado.BackColor = Color.Transparent;
-            cmbEstado.BorderRadius = 10;
-            cmbEstado.CustomizableEdges = customizableEdges9;
-            cmbEstado.DrawMode = DrawMode.OwnerDrawFixed;
-            cmbEstado.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbEstado.FocusedColor = Color.FromArgb(94, 148, 255);
-            cmbEstado.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
-            cmbEstado.Font = new Font("Segoe UI", 10F);
-            cmbEstado.ForeColor = Color.FromArgb(68, 88, 112);
-            cmbEstado.ItemHeight = 30;
-            cmbEstado.Items.AddRange(new object[] { "Todos los Estados ", "Activa", "Cancelada ", "Finalizada" });
-            cmbEstado.Location = new Point(713, 84);
-            cmbEstado.Name = "cmbEstado";
-            cmbEstado.ShadowDecoration.CustomizableEdges = customizableEdges10;
-            cmbEstado.Size = new Size(214, 36);
-            cmbEstado.TabIndex = 6;
+            CmbEstados.BackColor = Color.Transparent;
+            CmbEstados.BorderRadius = 10;
+            CmbEstados.CustomizableEdges = customizableEdges9;
+            CmbEstados.DrawMode = DrawMode.OwnerDrawFixed;
+            CmbEstados.DropDownStyle = ComboBoxStyle.DropDownList;
+            CmbEstados.FocusedColor = Color.FromArgb(94, 148, 255);
+            CmbEstados.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
+            CmbEstados.Font = new Font("Segoe UI", 10F);
+            CmbEstados.ForeColor = Color.FromArgb(68, 88, 112);
+            CmbEstados.ItemHeight = 30;
+            CmbEstados.Items.AddRange(new object[] { "Todos los Estados ", "Activa", "Cancelada ", "Finalizada" });
+            CmbEstados.Location = new Point(291, 112);
+            CmbEstados.Margin = new Padding(3, 4, 3, 4);
+            CmbEstados.Name = "CmbEstados";
+            CmbEstados.ShadowDecoration.CustomizableEdges = customizableEdges10;
+            CmbEstados.Size = new Size(244, 36);
+            CmbEstados.TabIndex = 6;
             // 
-            // guna2ComboBox1
+            // CmbLaboratorios
             // 
-            guna2ComboBox1.BackColor = Color.Transparent;
-            guna2ComboBox1.BorderRadius = 10;
-            guna2ComboBox1.CustomizableEdges = customizableEdges11;
-            guna2ComboBox1.DrawMode = DrawMode.OwnerDrawFixed;
-            guna2ComboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
-            guna2ComboBox1.FocusedColor = Color.FromArgb(94, 148, 255);
-            guna2ComboBox1.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
-            guna2ComboBox1.Font = new Font("Segoe UI", 10F);
-            guna2ComboBox1.ForeColor = Color.FromArgb(68, 88, 112);
-            guna2ComboBox1.ItemHeight = 30;
-            guna2ComboBox1.Location = new Point(18, 84);
-            guna2ComboBox1.Name = "guna2ComboBox1";
-            guna2ComboBox1.ShadowDecoration.CustomizableEdges = customizableEdges12;
-            guna2ComboBox1.Size = new Size(214, 36);
-            guna2ComboBox1.TabIndex = 5;
+            CmbLaboratorios.BackColor = Color.Transparent;
+            CmbLaboratorios.BorderRadius = 10;
+            CmbLaboratorios.CustomizableEdges = customizableEdges11;
+            CmbLaboratorios.DrawMode = DrawMode.OwnerDrawFixed;
+            CmbLaboratorios.DropDownStyle = ComboBoxStyle.DropDownList;
+            CmbLaboratorios.FocusedColor = Color.FromArgb(94, 148, 255);
+            CmbLaboratorios.FocusedState.BorderColor = Color.FromArgb(94, 148, 255);
+            CmbLaboratorios.Font = new Font("Segoe UI", 10F);
+            CmbLaboratorios.ForeColor = Color.FromArgb(68, 88, 112);
+            CmbLaboratorios.ItemHeight = 30;
+            CmbLaboratorios.Location = new Point(21, 112);
+            CmbLaboratorios.Margin = new Padding(3, 4, 3, 4);
+            CmbLaboratorios.Name = "CmbLaboratorios";
+            CmbLaboratorios.ShadowDecoration.CustomizableEdges = customizableEdges12;
+            CmbLaboratorios.Size = new Size(244, 36);
+            CmbLaboratorios.TabIndex = 5;
             // 
             // guna2HtmlLabel3
             // 
             guna2HtmlLabel3.BackColor = Color.Transparent;
             guna2HtmlLabel3.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel3.Location = new Point(18, 13);
+            guna2HtmlLabel3.Location = new Point(21, 17);
+            guna2HtmlLabel3.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel3.Name = "guna2HtmlLabel3";
-            guna2HtmlLabel3.Size = new Size(145, 23);
+            guna2HtmlLabel3.Size = new Size(180, 30);
             guna2HtmlLabel3.TabIndex = 0;
             guna2HtmlLabel3.Text = "Filtro de Búsqueda";
             // 
             // guna2Panel2
             // 
             guna2Panel2.BackColor = SystemColors.Control;
-            guna2Panel2.Controls.Add(dgvConsultas);
+            guna2Panel2.Controls.Add(DgvReservas);
             guna2Panel2.Controls.Add(guna2HtmlLabel8);
             guna2Panel2.CustomizableEdges = customizableEdges15;
-            guna2Panel2.Location = new Point(28, 306);
+            guna2Panel2.Location = new Point(32, 503);
+            guna2Panel2.Margin = new Padding(3, 4, 3, 4);
             guna2Panel2.Name = "guna2Panel2";
             guna2Panel2.ShadowDecoration.CustomizableEdges = customizableEdges16;
-            guna2Panel2.Size = new Size(946, 383);
+            guna2Panel2.Size = new Size(1081, 416);
             guna2Panel2.TabIndex = 4;
             // 
-            // dgvConsultas
+            // DgvReservas
             // 
-            dataGridViewCellStyle1.BackColor = Color.White;
-            dgvConsultas.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = Color.FromArgb(100, 88, 255);
-            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle2.ForeColor = Color.White;
-            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle2.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
-            dgvConsultas.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
-            dgvConsultas.ColumnHeadersHeight = 4;
-            dgvConsultas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
-            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = Color.White;
-            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle3.ForeColor = Color.FromArgb(71, 69, 94);
-            dataGridViewCellStyle3.SelectionBackColor = Color.FromArgb(231, 229, 255);
-            dataGridViewCellStyle3.SelectionForeColor = Color.FromArgb(71, 69, 94);
-            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.False;
-            dgvConsultas.DefaultCellStyle = dataGridViewCellStyle3;
-            dgvConsultas.GridColor = Color.FromArgb(231, 229, 255);
-            dgvConsultas.Location = new Point(14, 64);
-            dgvConsultas.Name = "dgvConsultas";
-            dgvConsultas.RowHeadersVisible = false;
-            dgvConsultas.Size = new Size(890, 299);
-            dgvConsultas.TabIndex = 2;
-            dgvConsultas.ThemeStyle.AlternatingRowsStyle.BackColor = Color.White;
-            dgvConsultas.ThemeStyle.AlternatingRowsStyle.Font = null;
-            dgvConsultas.ThemeStyle.AlternatingRowsStyle.ForeColor = Color.Empty;
-            dgvConsultas.ThemeStyle.AlternatingRowsStyle.SelectionBackColor = Color.Empty;
-            dgvConsultas.ThemeStyle.AlternatingRowsStyle.SelectionForeColor = Color.Empty;
-            dgvConsultas.ThemeStyle.BackColor = Color.White;
-            dgvConsultas.ThemeStyle.GridColor = Color.FromArgb(231, 229, 255);
-            dgvConsultas.ThemeStyle.HeaderStyle.BackColor = Color.FromArgb(100, 88, 255);
-            dgvConsultas.ThemeStyle.HeaderStyle.BorderStyle = DataGridViewHeaderBorderStyle.None;
-            dgvConsultas.ThemeStyle.HeaderStyle.Font = new Font("Segoe UI", 9F);
-            dgvConsultas.ThemeStyle.HeaderStyle.ForeColor = Color.White;
-            dgvConsultas.ThemeStyle.HeaderStyle.HeaightSizeMode = DataGridViewColumnHeadersHeightSizeMode.EnableResizing;
-            dgvConsultas.ThemeStyle.HeaderStyle.Height = 4;
-            dgvConsultas.ThemeStyle.ReadOnly = false;
-            dgvConsultas.ThemeStyle.RowsStyle.BackColor = Color.White;
-            dgvConsultas.ThemeStyle.RowsStyle.BorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
-            dgvConsultas.ThemeStyle.RowsStyle.Font = new Font("Segoe UI", 9F);
-            dgvConsultas.ThemeStyle.RowsStyle.ForeColor = Color.FromArgb(71, 69, 94);
-            dgvConsultas.ThemeStyle.RowsStyle.Height = 25;
-            dgvConsultas.ThemeStyle.RowsStyle.SelectionBackColor = Color.FromArgb(231, 229, 255);
-            dgvConsultas.ThemeStyle.RowsStyle.SelectionForeColor = Color.FromArgb(71, 69, 94);
+            DgvReservas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            DgvReservas.Location = new Point(28, 77);
+            DgvReservas.Name = "DgvReservas";
+            DgvReservas.RowHeadersWidth = 51;
+            DgvReservas.Size = new Size(1008, 311);
+            DgvReservas.TabIndex = 3;
             // 
             // guna2HtmlLabel8
             // 
             guna2HtmlLabel8.BackColor = Color.Transparent;
             guna2HtmlLabel8.Font = new Font("Segoe UI", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel8.Location = new Point(14, 19);
+            guna2HtmlLabel8.Location = new Point(16, 25);
+            guna2HtmlLabel8.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel8.Name = "guna2HtmlLabel8";
-            guna2HtmlLabel8.Size = new Size(199, 23);
+            guna2HtmlLabel8.Size = new Size(247, 30);
             guna2HtmlLabel8.TabIndex = 1;
             guna2HtmlLabel8.Text = "Resultado de la Búsqueda\r\n";
             // 
@@ -340,9 +405,10 @@
             // 
             guna2HtmlLabel9.BackColor = Color.Transparent;
             guna2HtmlLabel9.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel9.Location = new Point(12, 1);
+            guna2HtmlLabel9.Location = new Point(14, 1);
+            guna2HtmlLabel9.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel9.Name = "guna2HtmlLabel9";
-            guna2HtmlLabel9.Size = new Size(209, 32);
+            guna2HtmlLabel9.Size = new Size(258, 38);
             guna2HtmlLabel9.TabIndex = 5;
             guna2HtmlLabel9.Text = "Consulta de Reservas";
             // 
@@ -350,9 +416,10 @@
             // 
             guna2HtmlLabel10.BackColor = Color.Transparent;
             guna2HtmlLabel10.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel10.Location = new Point(12, 28);
+            guna2HtmlLabel10.Location = new Point(14, 37);
+            guna2HtmlLabel10.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel10.Name = "guna2HtmlLabel10";
-            guna2HtmlLabel10.Size = new Size(374, 19);
+            guna2HtmlLabel10.Size = new Size(450, 23);
             guna2HtmlLabel10.TabIndex = 6;
             guna2HtmlLabel10.Text = "Sistema de Gestión de Reservas de Laboratorios de Cómputo";
             // 
@@ -364,36 +431,49 @@
             guna2Panel3.Controls.Add(guna2HtmlLabel5);
             guna2Panel3.CustomizableEdges = customizableEdges17;
             guna2Panel3.Location = new Point(2, 1);
+            guna2Panel3.Margin = new Padding(3, 4, 3, 4);
             guna2Panel3.Name = "guna2Panel3";
             guna2Panel3.ShadowDecoration.CustomizableEdges = customizableEdges18;
-            guna2Panel3.Size = new Size(1020, 63);
+            guna2Panel3.Size = new Size(1166, 84);
             guna2Panel3.TabIndex = 16;
             // 
             // guna2HtmlLabel5
             // 
             guna2HtmlLabel5.BackColor = Color.Transparent;
             guna2HtmlLabel5.Font = new Font("Segoe UI", 15.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
-            guna2HtmlLabel5.Location = new Point(12, 3);
+            guna2HtmlLabel5.Location = new Point(14, 4);
+            guna2HtmlLabel5.Margin = new Padding(3, 4, 3, 4);
             guna2HtmlLabel5.Name = "guna2HtmlLabel5";
             guna2HtmlLabel5.Size = new Size(3, 2);
             guna2HtmlLabel5.TabIndex = 1;
             guna2HtmlLabel5.Text = null;
             // 
+            // guna2HtmlLabel2
+            // 
+            guna2HtmlLabel2.BackColor = Color.Transparent;
+            guna2HtmlLabel2.Location = new Point(687, 327);
+            guna2HtmlLabel2.Name = "guna2HtmlLabel2";
+            guna2HtmlLabel2.Size = new Size(352, 22);
+            guna2HtmlLabel2.TabIndex = 27;
+            guna2HtmlLabel2.Text = "Nota: Consulta todas si no se especifica ningún filtro.";
+            // 
             // FrmConsultas
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1002, 727);
+            ClientSize = new Size(1145, 969);
             Controls.Add(guna2Panel3);
             Controls.Add(guna2Panel2);
             Controls.Add(guna2Panel1);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "FrmConsultas";
-            Text = "FrmConsultas";
+            Text = "  ";
+            Load += FrmConsultas_Load;
             guna2Panel1.ResumeLayout(false);
             guna2Panel1.PerformLayout();
             guna2Panel2.ResumeLayout(false);
             guna2Panel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)dgvConsultas).EndInit();
+            ((System.ComponentModel.ISupportInitialize)DgvReservas).EndInit();
             guna2Panel3.ResumeLayout(false);
             guna2Panel3.PerformLayout();
             ResumeLayout(false);
@@ -402,22 +482,28 @@
         #endregion
         private Guna.UI2.WinForms.Guna2Panel guna2Panel1;
         private Guna.UI2.WinForms.Guna2Panel guna2Panel2;
-        private Guna.UI2.WinForms.Guna2DateTimePicker guna2DateTimePicker2;
-        private Guna.UI2.WinForms.Guna2DateTimePicker guna2DateTimePicker1;
-        private Guna.UI2.WinForms.Guna2ComboBox cmbEstado;
-        private Guna.UI2.WinForms.Guna2ComboBox guna2ComboBox1;
+        private Guna.UI2.WinForms.Guna2DateTimePicker DtpFechaMax;
+        private Guna.UI2.WinForms.Guna2DateTimePicker DtpFechaMin;
+        private Guna.UI2.WinForms.Guna2ComboBox CmbEstados;
+        private Guna.UI2.WinForms.Guna2ComboBox CmbLaboratorios;
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel3;
-        private Guna.UI2.WinForms.Guna2Button btnLimpiar;
-        private Guna.UI2.WinForms.Guna2Button btnBuscar;
-        private Guna.UI2.WinForms.Guna2DataGridView dgvConsultas;
+        private Guna.UI2.WinForms.Guna2Button BtnLimpiar;
+        private Guna.UI2.WinForms.Guna2Button BtnBuscar;
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel8;
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel9;
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel10;
-        private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel11;
-        private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel2;
+        private Guna.UI2.WinForms.Guna2HtmlLabel LbFechaInicial;
+        private Guna.UI2.WinForms.Guna2HtmlLabel LbFechaFin;
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel1;
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel12;
         private Guna.UI2.WinForms.Guna2Panel guna2Panel3;
         private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel5;
+        private DataGridView DgvReservas;
+        private Guna.UI2.WinForms.Guna2CheckBox ChkFiltroRangoFecha;
+        private Guna.UI2.WinForms.Guna2CheckBox ChkFiltroFecha;
+        private Guna.UI2.WinForms.Guna2CheckBox ChkFiltroEstado;
+        private Guna.UI2.WinForms.Guna2CheckBox ChkFiltroLaboratorio;
+        private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel4;
+        private Guna.UI2.WinForms.Guna2HtmlLabel guna2HtmlLabel2;
     }
 }

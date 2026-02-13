@@ -24,9 +24,9 @@ namespace CapaAplicacion.Servicios
             return _reservaInterface.FiltrarPorRangoDeFecha(fechaMin, fechaMax);
         }
 
-        public List<Reserva> FiltrarPorParametros(int? idDocente = null, int? idLaboratorio = null, DateOnly? fechaReserva = null, int? estado = null)
+        public List<Reserva> FiltrarPorParametros(int? idDocente = null, int? idLaboratorio = null, DateOnly? fechaReservaMin = null, DateOnly? fechaReservaMax = null, int? idEstado = null)
         {
-            return _reservaInterface.FiltrarPorParametros(idDocente: idDocente, idLaboratorio: idLaboratorio, fechaEspecifica: fechaReserva, estado_reserva: estado);
+            return _reservaInterface.FiltrarPorParametros(idDocente: idDocente, idLaboratorio: idLaboratorio, fechaMinima: fechaReservaMin, fechaMaxima: fechaReservaMax, estado_reserva: idEstado);
         }
 
         private void ValidarRangoValidoDeFecha(DateOnly fechaMin, DateOnly fechaMax)
@@ -34,5 +34,7 @@ namespace CapaAplicacion.Servicios
             if (fechaMin > fechaMax)
                 throw new ApplicationException("La fecha minima no puede ser menor que la fecha maxima.");
         }
+
+
     }
 }
