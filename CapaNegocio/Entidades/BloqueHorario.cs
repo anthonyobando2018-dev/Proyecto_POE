@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Dominio.Excepciones;
 
-namespace CapaNegocio.Entidades
+namespace Dominio.Entidades
 {
     public class BloqueHorario
     {
@@ -22,7 +18,7 @@ namespace CapaNegocio.Entidades
         private void ValidarFranjaHoraria(TimeOnly horaInicio, TimeOnly horaFin)
         {
             if (horaInicio >= horaFin)
-                throw new ArgumentException("La hora de inicio del rango horario no puede ser mayor o igual que la hora de fin!");
+                throw new BloqueHorarioExcepcion("La hora de inicio del rango horario no puede ser mayor o igual que la hora de fin!");
         }
 
         public override string ToString()

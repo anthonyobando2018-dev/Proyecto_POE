@@ -13,9 +13,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\CapaAplicacion\CapaAplicacion.csproj" />
-    <ProjectReference Include="..\CapaDeDatos\CapaDeDatos.csproj" />
-    <ProjectReference Include="..\CapaNegocio\CapaNegocio.csproj" />
+    <ProjectReference Include="..\Aplicacion\Aplicacion.csproj" />
+    <ProjectReference Include="..\CapaDeDatos\Persistencia.csproj" />
+    <ProjectReference Include="..\CapaNegocio\Dominio.csproj" />
   </ItemGroup>
 
   <ItemGroup>

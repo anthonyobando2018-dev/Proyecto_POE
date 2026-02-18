@@ -1,40 +1,27 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿using Dominio.Excepciones;
 using System.Text.RegularExpressions;
-using System.Threading.Tasks;
 
-namespace CapaNegocio.Entidades
+namespace Dominio.Entidades
 {
     public class Docente
     {
-        private int idDocente;
-        private string cedula;
-        private string nombres;
-        private string apellidos;
-        private string nombreCompleto;
-        private string especialidad;
-        private bool estado;
-     
+        public Guid Id { get; private set; }
+        public string Cedula { get; private set; }
+        public string Nombres { get; private set; }
+        public string Apellidos { get; private set; }
+        public string Especialidad {  get; private set; }
+        public int Estado { get; set; }
 
-        public Docente()
+        public Docente(Guid id, string cedula, string nombres, string apellidos, string especialidad, int estado)
         {
-            idDocente = 0;
-            cedula = string.Empty;
-            nombres = string.Empty;
-            apellidos = string.Empty;
-            especialidad = string.Empty;
-            estado = true;
-        }
-        public Docente(int idDocente, string cedula,string nombres, string apellidos, string especialidad, bool estado)
-        {
-            this.idDocente = idDocente;
-            this.cedula = cedula;
-            this.nombres = nombres;
-            this.apellidos = apellidos;
-            this.especialidad = especialidad;
-            this.estado = estado;
+            ValidarDatosDeDocente(cedula, nombres, apellidos, especialidad);
+
+            Id = id;
+            Cedula = cedula;
+            Nombres = nombres;
+            Apellidos = apellidos;
+            Especialidad = especialidad;
+            Estado = estado;
         }
 
         public Docente(string cedula, string nombres, string apellidos, string especialidad)
@@ -55,14 +42,28 @@ namespace CapaNegocio.Entidades
             ValidarEspecialidad(especialidad);
         }
 
-        public void InactivarDocente()
+        public void CambiarCedula(string cedula)
         {
-            Estado = false;
+            ValidarCedula(cedula);
+            Cedula = cedula;
         }
 
-        public void ActivarDocente()
+        public void CambiarNombres(string nombres)
         {
-            Estado = true;
+            ValidarNombres(nombres);
+            Nombres = nombres;
+        }
+
+        public void CambiarApellidos(string apellidos)
+        {
+            ValidarApellidos(apellidos);
+            Apellidos = apellidos;
+        }
+
+        public void CambiarEspecialidad(string especialidad)
+        {
+            ValidarEspecialidad(especialidad);
+            Especialidad = especialidad;
         }
 
         private void ValidarCedula(string cedula)
@@ -70,42 +71,34 @@ namespace CapaNegocio.Entidades
             // verificar que la cedula sea de 10 caracteres numericos con expresiones regulares
             string patronCedula = @"^\d{10}$";
             if (!Regex.IsMatch(cedula, patronCedula))
-                throw new ArgumentException("La cedula debe tener 10 caracteres numericos!");
+                throw new DocenteExcepcion("La cedula debe tener 10 caracteres numericos!");
         }
 
         private void ValidarNombres(string nombres)
         {
             string patronNombres = @"^[A-Za-zÁÉÍÓÚÜáéíóúüÑñ\s]{3,100}$";
             if (!Regex.IsMatch(nombres, patronNombres))
-                throw new ArgumentException("Los nombres no tienen un formato valido!");
+                throw new DocenteExcepcion("Los nombres no tienen un formato valido!");
         }
 
         private void ValidarApellidos(string apellidos)
         {
             string patronApellidos = @"^[A-Za-zÁÉÍÓÚÜáéíóúüÑñ\s]{3,100}$";
             if (!Regex.IsMatch(apellidos, patronApellidos))
-                throw new ArgumentException("Los apellidos no tienen un formato valido!");
+                throw new DocenteExcepcion("Los apellidos no tienen un formato valido!");
         }
 
         private void ValidarEspecialidad(string especialidad)
         {
             string patronEspecialidad = @"^[A-Za-zÁÉÍÓÚÜáéíóúüÑñ\s]{3,100}$";
             if (!Regex.IsMatch(especialidad, patronEspecialidad))
-                throw new ArgumentException("La especialidad del docente no tiene un formato valido!");
+                throw new DocenteExcepcion("La especialidad del docente no tiene un formato valido!");
         }
-
-        public int IdDocente {  get { return idDocente; } set { idDocente = value; } }
-        public string Cedula { get { return cedula; } set { cedula = value; } }
-        public string Nombres { get { return nombres; } set { nombres = value; } }
-        public string Apellidos { get { return apellidos; } set { apellidos = value; } }
-        public string NombreCompleto { get { return $"{Nombres} {Apellidos}"; } }
-        public string Especialidad { get { return especialidad; } set { especialidad = value; } }
-        public bool Estado { get { return estado; } set { estado = value; } }
 
         public override string ToString()
         {
-            string estado = Estado ? "Activo" : "Inactivo";
-            return $"{IdDocente};{Cedula};{Nombres};{Apellidos};{Especialidad};{estado}";
+            string estado = Estado == 1 ? "Activo" : "Inactivo";
+            return $"{Id};{Cedula};{Nombres};{Apellidos};{Especialidad};{estado}";
         }
     }
 }

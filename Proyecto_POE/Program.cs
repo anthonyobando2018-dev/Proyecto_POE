@@ -1,9 +1,10 @@
-using CapaAplicacion.Servicios;
-using CapaDeDatos.AccesoDatos;
-using CapaDeDatos.Interfaces;
-using CapaPresentacion.Formularios;
 
-namespace Proyecto_POE
+using Persistencia.AccesoDatos;
+using Persistencia.Repositorios;
+using Proyecto_POE;
+using Aplicacion.Servicios;
+
+namespace Presentacion
 {
     internal static class Program
     {
@@ -24,16 +25,16 @@ namespace Proyecto_POE
             DBConnection dbConexion = new DBConnection(cadena_conexion);
             SQLManagement sqlManagement = new SQLManagement(dbConexion);
 
-            DocenteInterface docenteInterface = new DocenteInterface(sqlManagement);
-            LaboratorioInterface laboratorioInterface = new LaboratorioInterface(sqlManagement);
-            ReservaInterface reservaInterface = new ReservaInterface(sqlManagement);
+            DocenteDBRepositorio docenteDBRepositorio = new DocenteDBRepositorio(sqlManagement);
+            LaboratorioDBRepositorio laboratorioDBRepositorio = new LaboratorioDBRepositorio(sqlManagement);
+            ReservaDBRepositorio reservaDBRepositorio = new ReservaDBRepositorio(sqlManagement);
             
-            DocenteServicio docenteServicio = new DocenteServicio(docenteInterface);
-            LaboratorioServicio laboratorioServicio = new LaboratorioServicio(laboratorioInterface);
-            ReservaServicio reservaServicio = new ReservaServicio(reservaInterface, laboratorioInterface);
-            ReservaFiltrosServicio reservaFiltroServicio = new ReservaFiltrosServicio(reservaInterface);
+            DocenteServicio docenteServicio = new DocenteServicio(docenteDBRepositorio);
+            LaboratorioServicio laboratorioServicio = new LaboratorioServicio(laboratorioDBRepositorio);
+            ReservaServicio reservaServicio = new ReservaServicio(reservaDBRepositorio, laboratorioDBRepositorio);
+            ReservaFiltrosServicio reservaFiltroServicio = new ReservaFiltrosServicio(reservaDBRepositorio);
             ReporteServicio reporteServicio = new ReporteServicio(reservaFiltroServicio, laboratorioServicio, docenteServicio);
-
+            
             Application.Run(new Form1(
                 docenteServicio, 
                 laboratorioServicio, 

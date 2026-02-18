@@ -1,14 +1,5 @@
-﻿using CapaAplicacion.Servicios;
-using CapaNegocio.Entidades;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+﻿using Aplicacion.Servicios;
+using Dominio.Entidades;
 
 namespace CapaPresentacion.Formularios
 {
@@ -35,7 +26,7 @@ namespace CapaPresentacion.Formularios
             try
             {
                 dgvDocentes.DataSource = null;
-                var docentes = _docenteServicio.ListarTodos();
+                var docentes = _docenteServicio.Buscar();
                 dgvDocentes.DataSource = docentes;
 
             }
@@ -114,15 +105,14 @@ namespace CapaPresentacion.Formularios
         {
             try
             {
+                // Guid idDocente = Guid.Parse(txtIdDocente.Text);
                 string cedula = txtCedula.Text.Trim();
                 string nombres = txtNombres.Text.Trim();
                 string apellidos = txtApellidos.Text.Trim();
                 string especialidad = txtEspecialidad.Text.Trim();
                 bool estado = cmbEstado.SelectedIndex == 0 ? true : false;
 
-                Docente docente = _docenteServicio.BuscarPorCedula(cedula);
-
-                _docenteServicio.ActualizarDatos(docente.IdDocente, cedula, nombres, apellidos, especialidad, estado);
+                _docenteServicio.ActualizarDatos(Guid.Empty, nombres, apellidos, especialidad);
 
                 CargarDocentesGrid();
 
@@ -141,8 +131,8 @@ namespace CapaPresentacion.Formularios
         {
             try
             {
-                Docente eliminado = _docenteServicio.BuscarPorCedula(txtCedula.Text);
-                _docenteServicio.Inactivar(eliminado.IdDocente);
+                //Guid idDocente = Guid.Parse(txtIdDocente.Text);
+                //_docenteServicio.Inactivar(idDocente);
 
                 CargarDocentesGrid();
 

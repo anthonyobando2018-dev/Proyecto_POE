@@ -1,14 +1,5 @@
-﻿using CapaAplicacion.Servicios;
-using CapaNegocio.Entidades;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+﻿using Aplicacion.Servicios;
+using Dominio.Entidades;
 
 namespace CapaPresentacion.Formularios
 {
@@ -59,12 +50,16 @@ namespace CapaPresentacion.Formularios
         {
             try
             {
-                int? idLaboratorio = (ChkFiltroLaboratorio.Checked == true ? Convert.ToInt32(CmbLaboratorios.SelectedValue) : null);
+                Guid? idLaboratorio = (ChkFiltroLaboratorio.Checked == true ? Guid.Parse(CmbLaboratorios.SelectedValue?.ToString() ?? string.Empty) : null);
                 int? idEstado = (ChkFiltroEstado.Checked == true ? (CmbEstados.SelectedIndex + 1) : null); // 0 + 1 =`> primer estado
                 DateOnly? fechaMin = ((ChkFiltroFecha.Checked == true || ChkFiltroRangoFecha.Checked == true ) ? DateOnly.FromDateTime(DtpFechaMin.Value) : null);
                 DateOnly? fechaMax = (ChkFiltroRangoFecha.Checked == true ? DateOnly.FromDateTime(DtpFechaMax.Value) : null);
             
-                var reservasFiltradas = _reservaFiltroServicio.FiltrarPorParametros(idLaboratorio: idLaboratorio, idEstado: idEstado, fechaReservaMin: fechaMin, fechaReservaMax: fechaMax);
+                var reservasFiltradas = _reservaFiltroServicio.FiltrarPorParametros(
+                    idLaboratorio: idLaboratorio, 
+                    fechaMin: fechaMin,
+                    fechaMax: fechaMax, 
+                    estado: idEstado);
 
                 CargarReservasFiltradas(reservasFiltradas);
             }
@@ -72,7 +67,6 @@ namespace CapaPresentacion.Formularios
             {
                 MessageBox.Show(ex.Message);
             }
-
         }
 
         private void CargarReservasFiltradas(List<Reserva> reservasFiltradas)
@@ -86,7 +80,7 @@ namespace CapaPresentacion.Formularios
             try
             {
                 CmbLaboratorios.DataSource = null;
-                var laboratorio = _laboratorioServicio.ListarTodos(1);
+                var laboratorio = _laboratorioServicio.Buscar(estado: 1);
                 CmbLaboratorios.DataSource = laboratorio;
                 CmbLaboratorios.DisplayMember = "nombre";
                 CmbLaboratorios.ValueMember = "idLaboratorio";

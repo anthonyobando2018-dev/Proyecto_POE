@@ -3,13 +3,15 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.2.11415.280
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CapaPresentacion", "Proyecto_POE\CapaPresentacion.csproj", "{8E9DDF71-C21C-4827-9113-F077597788A9}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Presentacion", "Proyecto_POE\Presentacion.csproj", "{8E9DDF71-C21C-4827-9113-F077597788A9}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CapaNegocio", "CapaNegocio\CapaNegocio.csproj", "{1C4A1F87-6D5B-4C91-B266-5353B7A84048}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dominio", "CapaNegocio\Dominio.csproj", "{1C4A1F87-6D5B-4C91-B266-5353B7A84048}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CapaDeDatos", "CapaDeDatos\CapaDeDatos.csproj", "{BEC82A94-7FEE-4D72-8A64-21B6442764E2}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Persistencia", "CapaDeDatos\Persistencia.csproj", "{BEC82A94-7FEE-4D72-8A64-21B6442764E2}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CapaAplicacion", "CapaAplicacion\CapaAplicacion.csproj", "{2D42E4E5-BEFD-40AC-81B4-F2895944BC2F}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Aplicacion", "Aplicacion\Aplicacion.csproj", "{BABA6418-F365-4B85-BC01-910A318601AF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ConsoleApp3", "ConsoleApp3\ConsoleApp3.csproj", "{FF383383-BBB7-4ACD-9A4E-A6097243AD98}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -29,10 +31,14 @@ Global
 		{BEC82A94-7FEE-4D72-8A64-21B6442764E2}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{BEC82A94-7FEE-4D72-8A64-21B6442764E2}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{BEC82A94-7FEE-4D72-8A64-21B6442764E2}.Release|Any CPU.Build.0 = Release|Any CPU
-		{2D42E4E5-BEFD-40AC-81B4-F2895944BC2F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{2D42E4E5-BEFD-40AC-81B4-F2895944BC2F}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{2D42E4E5-BEFD-40AC-81B4-F2895944BC2F}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{2D42E4E5-BEFD-40AC-81B4-F2895944BC2F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BABA6418-F365-4B85-BC01-910A318601AF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BABA6418-F365-4B85-BC01-910A318601AF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BABA6418-F365-4B85-BC01-910A318601AF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BABA6418-F365-4B85-BC01-910A318601AF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FF383383-BBB7-4ACD-9A4E-A6097243AD98}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FF383383-BBB7-4ACD-9A4E-A6097243AD98}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FF383383-BBB7-4ACD-9A4E-A6097243AD98}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FF383383-BBB7-4ACD-9A4E-A6097243AD98}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

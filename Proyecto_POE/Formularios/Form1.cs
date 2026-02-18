@@ -1,6 +1,5 @@
-using CapaAplicacion.Servicios;
+using Aplicacion.Servicios;
 using CapaPresentacion.Formularios;
-using System.Security.Cryptography;
 
 namespace Proyecto_POE
 {

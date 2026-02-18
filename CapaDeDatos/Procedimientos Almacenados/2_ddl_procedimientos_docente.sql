@@ -74,10 +74,9 @@ GO
 
 
 
--- 7. BUscar por cedula o id
-CREATE OR ALTER PROCEDURE sp_buscar_docente
-    @p_cedula VARCHAR(10) = NULL,
-    @p_id_docente INT = NULL
+-- 7. BUscar por cedula
+CREATE OR ALTER PROCEDURE sp_buscar_docente_por_cedula
+    @p_cedula VARCHAR(10)
 AS
 BEGIN
     SELECT 
@@ -89,10 +88,24 @@ BEGIN
         estado
     FROM docentes
     WHERE
-        (@p_cedula IS NULL 
-         OR cedula = @p_cedula)
-         AND
-         (@p_id_docente IS NULL 
-         OR id_docente = @p_id_docente)
+        cedula = @p_cedula
+END;
+GO
+
+-- 7. BUscar por cedula
+CREATE OR ALTER PROCEDURE sp_buscar_docente_por_id
+    @p_id_docente INT
+AS
+BEGIN
+    SELECT 
+        id_docente, 
+        cedula, 
+        nombres,    
+        apellidos, 
+        especialidad, 
+        estado
+    FROM docentes
+    WHERE
+         id_docente = @p_id_docente
 END;
 GO

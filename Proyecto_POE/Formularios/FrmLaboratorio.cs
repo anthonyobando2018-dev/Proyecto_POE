@@ -1,15 +1,5 @@
-﻿using CapaAplicacion.Servicios;
-using CapaNegocio.Entidades;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Diagnostics.Eventing.Reader;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using System.Windows.Forms;
+﻿using Aplicacion.Servicios;
+using Dominio.Entidades;
 
 namespace CapaPresentacion.Formularios
 {
@@ -37,7 +27,7 @@ namespace CapaPresentacion.Formularios
             try
             {
                 dgvLaboratorios.DataSource = null;
-                var laboratorios = _laboratorioServicio.ListarTodos();
+                var laboratorios = _laboratorioServicio.Buscar();
                 dgvLaboratorios.DataSource = laboratorios;
 
             }
@@ -119,9 +109,8 @@ namespace CapaPresentacion.Formularios
                 int capacidad_estudiantes = Convert.ToInt32(numCapacidad.Value);
                 int estado = cmbEstadoLab.SelectedIndex == 0 ? 1 : 0;
 
-                Laboratorio laboratorio = _laboratorioServicio.BuscarPorId(idLab);
 
-                _laboratorioServicio.ActualizarDatos(laboratorio.IdLaboratorio, nombre, capacidad_estudiantes, estado);
+                _laboratorioServicio.ActualizarDatos(Guid.Empty, nombre, capacidad_estudiantes);
 
                 CargarLaboratoriosGrid();
 
@@ -140,8 +129,8 @@ namespace CapaPresentacion.Formularios
         {
             try
             {
-                int idLab = Convert.ToInt32(txtIdLab.Text);
-                _laboratorioServicio.Inactivar(idLab);
+                //Guid idLab = Convert.ToInt32(txtIdLab.Text);
+                _laboratorioServicio.Inactivar(Guid.Empty);
 
                 CargarLaboratoriosGrid();
 

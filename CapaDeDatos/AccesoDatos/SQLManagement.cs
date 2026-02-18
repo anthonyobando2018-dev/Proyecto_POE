@@ -2,7 +2,7 @@
 using System.Data;
 using System.Text;
 
-namespace CapaDeDatos.AccesoDatos
+namespace Persistencia.AccesoDatos
 {
     public class SQLManagement
     {
@@ -14,84 +14,74 @@ namespace CapaDeDatos.AccesoDatos
         }
 
         // consulta que modifica la base datos y no retorna valores (delete, update)
-        internal bool EjecutaSP_NonQuery(string nombre_sp, List<Parametro> parametros)
+        internal bool EjecutaSP_NonQuery(string nombre_sp, Action<SqlCommand> parametros)
         {
-            using (var conexion = _dbConnection.CrearConexion())
+            using (var connection = _dbConnection.CrearConexion())
             {
-
-                using (var comando = new SqlCommand(nombre_sp, conexion))
+                using (var command = new SqlCommand(nombre_sp, connection))
                 {
-                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    command.CommandType = CommandType.StoredProcedure;
 
-                    /* Asignacion dinamica de parametros */
-                    parametros.ForEach((parametro) =>
-                        comando.Parameters.Add(parametro.Nombre, parametro.TipoDato).Value = parametro.Valor
-                    );
+                    parametros.Invoke(command);
 
-                    conexion.Open();
+                    connection.Open();
 
-                    int numColumnasAfectadas = comando.ExecuteNonQuery();
+                    int affectedRows = command.ExecuteNonQuery();
 
-                    conexion.Close();
+                    connection.Close();
 
-                    return numColumnasAfectadas > 0;
+                    return affectedRows > 0;
                 }
             }
         }
 
         // consulta que trae datos de la base de datos (SELECT)
-        internal DataTable EjecutaSP_Query(string nombre_sp, List<Parametro> parametros)
+        internal DataTable EjecutaSP_Query(string nombre_sp, Action<SqlCommand> parametros)
         {
-            using (var conexion = _dbConnection.CrearConexion())
+            using (var connection = _dbConnection.CrearConexion())
             {
-                Console.WriteLine("conexion exitos");
-                using (var comando = new SqlCommand(nombre_sp, conexion))
+                using (var command = new SqlCommand(nombre_sp, connection))
                 {
-                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    command.CommandType= CommandType.StoredProcedure;
 
-                    /* Asignacion dinamica de parametros */
-                    parametros.ForEach((parametro) =>
-                        comando.Parameters.Add(parametro.Nombre, parametro.TipoDato).Value = parametro.Valor
-                    );
+                    parametros.Invoke(command);
 
                     using (var table = new DataTable())
                     {
-                        conexion.Open();
+                        connection.Open();
 
-                        using (var reader = comando.ExecuteReader())
-                        {
-                            table.Load(reader);
-                        }
-
-                        conexion.Close();
+                        using (var reader = command.ExecuteReader())
+                        {   
                         
-                        return table;
+                            table.Load(reader);
+
+                            connection.Close();
+
+                            return table;
+                        }
                     }
                 }
             }
         }
 
         // consulta que inserta datos y retorna id
-        internal int EjecutarSP_Scalar(string nombre_sp, List<Parametro> parametros)
+        internal int EjecutarSP_Scalar(string nombre_sp, Action<SqlCommand> parametros)
         {
-            using (var conexion = _dbConnection.CrearConexion())
+            using (var connection = _dbConnection.CrearConexion())
             {
-                using (var comando = new SqlCommand(nombre_sp, conexion))
+                using (var command = new SqlCommand(nombre_sp, connection))
                 {
-                    comando.CommandType = System.Data.CommandType.StoredProcedure;
+                    command.CommandType = CommandType.StoredProcedure;
 
-                    /* Asignacion dinamica de parametros */
-                    parametros.ForEach((parametro) =>
-                        comando.Parameters.Add(parametro.Nombre, parametro.TipoDato).Value = parametro.Valor
-                    );
+                    parametros.Invoke(command);
 
-                    conexion.Open();
+                    connection.Open();
 
-                    var idNuevo = comando.ExecuteScalar();
+                    var id_generado = command.ExecuteScalar();
 
-                    conexion.Close();
+                    connection.Close();
 
-                    return Convert.ToInt32(idNuevo);
+                    return Convert.ToInt32(id_generado);
                 }
             }
         }

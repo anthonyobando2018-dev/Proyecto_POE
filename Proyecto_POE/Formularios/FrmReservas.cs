@@ -1,7 +1,5 @@
-﻿using CapaAplicacion.Servicios;
-using CapaNegocio.Entidades;
-using System.Reflection.Metadata;
-
+﻿using Aplicacion.Servicios;
+using Dominio.Entidades;
 
 namespace CapaPresentacion.Formularios
 {
@@ -48,7 +46,7 @@ namespace CapaPresentacion.Formularios
             try
             {
                 dgvReservas.DataSource = null;
-                var reservas = _reservaServicio.ListarTodas();
+                var reservas = _reservaServicio.Buscar();
                 dgvReservas.DataSource = reservas;
 
             }
@@ -63,7 +61,7 @@ namespace CapaPresentacion.Formularios
             try
             {
                 cmbLab.DataSource = null;
-                var laboratorio = _laboratorioServicio.ListarTodos(1);
+                var laboratorio = _laboratorioServicio.Buscar(estado: 1);
                 cmbLab.DataSource = laboratorio;
                 cmbLab.DisplayMember = "nombre";
                 cmbLab.ValueMember = "idLaboratorio";
@@ -80,7 +78,7 @@ namespace CapaPresentacion.Formularios
             try
             {
                 cmbDocente.DataSource = null;
-                var docentes = _docenteServicio.ListarTodos(1);
+                var docentes = _docenteServicio.Buscar(estado: 1);
                 cmbDocente.DataSource = docentes;
                 cmbDocente.DisplayMember = "nombreCompleto";
                 cmbDocente.ValueMember = "idDocente";
@@ -136,8 +134,8 @@ namespace CapaPresentacion.Formularios
             try
             {
                 // obtenemos los valores de los campos del formulario
-                int idDocente = Convert.ToInt32(cmbDocente.SelectedValue);
-                int idLaboratorio = Convert.ToInt32(cmbLab.SelectedValue);
+                Guid idDocente = ObtenerGuidId(cmbDocente.SelectedValue);
+                Guid idLaboratorio = ObtenerGuidId(cmbLab.SelectedValue);
                 string asunto = rtbMotivoReserva.Text.Trim();
                 int cantidad_estudiantes = Convert.ToInt32(nruCantidadEstudiantes.Value);
                 DateOnly fecha_reserva = DateOnly.FromDateTime(dtpDiaReserva.Value);
@@ -163,9 +161,9 @@ namespace CapaPresentacion.Formularios
         {
             try
             {
-                int idReserva = Convert.ToInt32(txtIdReserva.Text);
-                int idDocente = Convert.ToInt32(cmbDocente.SelectedValue);
-                int idLaboratorio = Convert.ToInt32(cmbLab.SelectedValue);
+                Guid idReserva = ObtenerGuidId(txtIdReserva.Text);
+                Guid idDocente = ObtenerGuidId(cmbDocente.SelectedValue);
+                Guid idLaboratorio = ObtenerGuidId(cmbLab.SelectedValue);
                 string asunto = rtbMotivoReserva.Text.Trim();
                 int cantidad_estudiantes = Convert.ToInt32(nruCantidadEstudiantes.Value);
                 DateOnly fecha_reserva = DateOnly.FromDateTime(dtpDiaReserva.Value);
@@ -174,7 +172,7 @@ namespace CapaPresentacion.Formularios
                 int indiceComboEstado = CmbEstados.SelectedIndex;
                 int estado = indiceComboEstado == 0 ? 1 : (indiceComboEstado == 1 ? 2 : 3);
 
-                _reservaServicio.ActualizarDatos(idReserva, idDocente, idLaboratorio, asunto, cantidad_estudiantes, fecha_reserva, horaInicio, horaFin, estado);
+                _reservaServicio.ActualizarDatos(idReserva, idDocente, idLaboratorio, asunto, cantidad_estudiantes, fecha_reserva, horaInicio, horaFin);
 
                 CargarReservasGrid();
 
@@ -205,8 +203,8 @@ namespace CapaPresentacion.Formularios
         {
             try
             {
-                int idLab = Convert.ToInt32(txtIdReserva.Text);
-                _reservaServicio.Cancelar(idLab);
+                Guid idReserva = ObtenerGuidId(txtIdReserva.Text);
+                _reservaServicio.Cancelar(idReserva);
 
                 CargarReservasGrid();
 
@@ -233,11 +231,11 @@ namespace CapaPresentacion.Formularios
                     // txtCodigo.Text = ObtenerValorDeColumna(estudianteSeleccionado, "idReserva");
                     txtIdReserva.Text = ObtenerValorDeColumna(reservaSeleccionado, "idReserva");
 
-                    int idDocente = Convert.ToInt32(ObtenerValorDeColumna(reservaSeleccionado, "idDocente"));
+                    Guid idDocente = ObtenerGuidId(ObtenerValorDeColumna(reservaSeleccionado, "idDocente"));
                     int indiceDocenteEnComboBox = BuscarDocenteEnComboBox(idDocente);
                     cmbDocente.SelectedIndex = indiceDocenteEnComboBox;
 
-                    int idLaboratorio = Convert.ToInt32(ObtenerValorDeColumna(reservaSeleccionado, "idLaboratorio"));
+                    Guid idLaboratorio = ObtenerGuidId(ObtenerValorDeColumna(reservaSeleccionado, "idLaboratorio"));
                     int indiceLaboratorioEnComboBox = BuscarLaboratorioEnComboBox(idLaboratorio);
                     cmbLab.SelectedIndex = indiceLaboratorioEnComboBox;
 
@@ -258,20 +256,20 @@ namespace CapaPresentacion.Formularios
 
         }
 
-        private int BuscarDocenteEnComboBox(int idDocente)
+        private int BuscarDocenteEnComboBox(Guid idDocente)
         {
             var docentesEnCB = cmbDocente.Items.Cast<Docente>().ToList();
             for (int i = 0; i < docentesEnCB.Count; i++)
-                if (docentesEnCB.ElementAt(i).IdDocente == idDocente)
+                if (docentesEnCB.ElementAt(i).Id.Equals(idDocente))
                     return i;
             return -1;
         }
 
-        private int BuscarLaboratorioEnComboBox(int idLaboratorio)
+        private int BuscarLaboratorioEnComboBox(Guid idLaboratorio)
         {
             var laboratoriosEnCB = cmbLab.Items.Cast<Laboratorio>().ToList();
             for (int i = 0; i < laboratoriosEnCB.Count; i++)
-                if (laboratoriosEnCB.ElementAt(i).IdLaboratorio == idLaboratorio)
+                if (laboratoriosEnCB.ElementAt(i).Id.Equals(idLaboratorio))
                     return i;
             return -1;
         }
@@ -318,6 +316,11 @@ namespace CapaPresentacion.Formularios
         private void dtpDiaReserva_ValueChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private Guid ObtenerGuidId(object? id)
+        {
+            return Guid.Parse(id?.ToString() ?? Guid.Empty.ToString());
         }
     }
 }

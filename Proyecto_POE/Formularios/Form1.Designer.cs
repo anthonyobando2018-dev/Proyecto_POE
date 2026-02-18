@@ -90,7 +90,7 @@
             btnReportes.FocusedColor = Color.Transparent;
             btnReportes.Font = new Font("Cascadia Mono SemiBold", 12F, FontStyle.Bold);
             btnReportes.ForeColor = Color.Black;
-            btnReportes.Image = CapaPresentacion.Properties.Resources.reportes;
+            btnReportes.Image = Presentacion.Properties.Resources.reportes;
             btnReportes.ImageAlign = HorizontalAlignment.Left;
             btnReportes.Location = new Point(12, 275);
             btnReportes.Name = "btnReportes";
@@ -113,7 +113,7 @@
             btnConsultas.FocusedColor = Color.Transparent;
             btnConsultas.Font = new Font("Cascadia Mono SemiBold", 12F, FontStyle.Bold);
             btnConsultas.ForeColor = Color.Black;
-            btnConsultas.Image = CapaPresentacion.Properties.Resources.consulta;
+            btnConsultas.Image = Presentacion.Properties.Resources.consulta;
             btnConsultas.ImageAlign = HorizontalAlignment.Left;
             btnConsultas.Location = new Point(12, 224);
             btnConsultas.Name = "btnConsultas";
@@ -136,7 +136,7 @@
             btnReservas.FocusedColor = Color.Transparent;
             btnReservas.Font = new Font("Cascadia Mono SemiBold", 12F, FontStyle.Bold);
             btnReservas.ForeColor = Color.Black;
-            btnReservas.Image = CapaPresentacion.Properties.Resources.reserva;
+            btnReservas.Image = Presentacion.Properties.Resources.reserva;
             btnReservas.ImageAlign = HorizontalAlignment.Left;
             btnReservas.Location = new Point(12, 173);
             btnReservas.Name = "btnReservas";
@@ -159,7 +159,7 @@
             btnDocentes.FocusedColor = Color.Transparent;
             btnDocentes.Font = new Font("Cascadia Mono SemiBold", 12F, FontStyle.Bold);
             btnDocentes.ForeColor = Color.Black;
-            btnDocentes.Image = CapaPresentacion.Properties.Resources.Docente;
+            btnDocentes.Image = Presentacion.Properties.Resources.Docente;
             btnDocentes.ImageAlign = HorizontalAlignment.Left;
             btnDocentes.Location = new Point(12, 122);
             btnDocentes.Name = "btnDocentes";
@@ -182,7 +182,7 @@
             btnLaboratorio.FocusedColor = Color.Transparent;
             btnLaboratorio.Font = new Font("Cascadia Mono SemiBold", 12F, FontStyle.Bold);
             btnLaboratorio.ForeColor = Color.Black;
-            btnLaboratorio.Image = CapaPresentacion.Properties.Resources.laboratorio;
+            btnLaboratorio.Image = Presentacion.Properties.Resources.laboratorio;
             btnLaboratorio.ImageAlign = HorizontalAlignment.Left;
             btnLaboratorio.Location = new Point(12, 71);
             btnLaboratorio.Name = "btnLaboratorio";
@@ -205,7 +205,7 @@
             btnPrincipal.FocusedColor = Color.Transparent;
             btnPrincipal.Font = new Font("Cascadia Mono SemiBold", 12F, FontStyle.Bold, GraphicsUnit.Point, 0);
             btnPrincipal.ForeColor = Color.Black;
-            btnPrincipal.Image = CapaPresentacion.Properties.Resources.prioncipal;
+            btnPrincipal.Image = Presentacion.Properties.Resources.prioncipal;
             btnPrincipal.ImageAlign = HorizontalAlignment.Left;
             btnPrincipal.Location = new Point(12, 20);
             btnPrincipal.Name = "btnPrincipal";

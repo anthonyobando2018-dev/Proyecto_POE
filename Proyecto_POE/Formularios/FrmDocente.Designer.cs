@@ -140,7 +140,7 @@
             btnRegistrar.FillColor = Color.FromArgb(21, 93, 252);
             btnRegistrar.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
             btnRegistrar.ForeColor = Color.White;
-            btnRegistrar.Image = Properties.Resources.guardar;
+            btnRegistrar.Image = Presentacion.Properties.Resources.guardar;
             btnRegistrar.ImageAlign = HorizontalAlignment.Left;
             btnRegistrar.ImageSize = new Size(16, 16);
             btnRegistrar.Location = new Point(17, 353);
@@ -346,7 +346,7 @@
             btnEliminar.FillColor = Color.FromArgb(21, 93, 252);
             btnEliminar.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
             btnEliminar.ForeColor = Color.White;
-            btnEliminar.Image = Properties.Resources.eliminar;
+            btnEliminar.Image = Presentacion.Properties.Resources.eliminar;
             btnEliminar.ImageAlign = HorizontalAlignment.Left;
             btnEliminar.ImageSize = new Size(16, 16);
             btnEliminar.Location = new Point(499, 353);
@@ -370,7 +370,7 @@
             btnActualizar.FillColor = Color.FromArgb(21, 93, 252);
             btnActualizar.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
             btnActualizar.ForeColor = Color.White;
-            btnActualizar.Image = Properties.Resources.editar;
+            btnActualizar.Image = Presentacion.Properties.Resources.editar;
             btnActualizar.ImageAlign = HorizontalAlignment.Left;
             btnActualizar.ImageSize = new Size(16, 16);
             btnActualizar.Location = new Point(167, 353);
@@ -394,7 +394,7 @@
             btnNuevo.FillColor = Color.FromArgb(21, 93, 252);
             btnNuevo.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
             btnNuevo.ForeColor = Color.White;
-            btnNuevo.Image = Properties.Resources.Nuevo1;
+            btnNuevo.Image = Presentacion.Properties.Resources.Nuevo1;
             btnNuevo.ImageAlign = HorizontalAlignment.Left;
             btnNuevo.ImageSize = new Size(16, 16);
             btnNuevo.Location = new Point(327, 353);

@@ -245,7 +245,7 @@
             BtnLimpiar.FocusedColor = SystemColors.Control;
             BtnLimpiar.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
             BtnLimpiar.ForeColor = Color.White;
-            BtnLimpiar.Image = Properties.Resources.limpiar;
+            BtnLimpiar.Image = Presentacion.Properties.Resources.limpiar;
             BtnLimpiar.ImageAlign = HorizontalAlignment.Left;
             BtnLimpiar.ImageSize = new Size(16, 16);
             BtnLimpiar.Location = new Point(151, 284);
@@ -269,7 +269,7 @@
             BtnBuscar.FillColor = Color.FromArgb(21, 93, 252);
             BtnBuscar.Font = new Font("Segoe UI Semibold", 9.75F, FontStyle.Bold);
             BtnBuscar.ForeColor = Color.White;
-            BtnBuscar.Image = Properties.Resources.buscar;
+            BtnBuscar.Image = Presentacion.Properties.Resources.buscar;
             BtnBuscar.ImageAlign = HorizontalAlignment.Left;
             BtnBuscar.ImageSize = new Size(16, 16);
             BtnBuscar.Location = new Point(21, 284);
